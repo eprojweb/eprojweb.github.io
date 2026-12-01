@@ -4,16 +4,552 @@
 <meta charset="utf-8">
 <title>Painéis EPROJ/SC</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Central de monitoramento dos painéis de BI do EPROJ/SC">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; color: #222; }
-  h1 { font-size: 1.4rem; }
-  ul { line-height: 2; }
-  a { color: #0969da; }
+  :root {
+    --bg: #0a0e14;
+    --bg-grid: #0d1320;
+    --panel: #111826;
+    --panel-hover: #141d30;
+    --border: #1f2a3d;
+    --border-hover: #2d6cdf;
+    --text: #e6edf7;
+    --text-dim: #8b9cb5;
+    --text-faint: #576279;
+    --accent: #2d6cdf;
+    --accent-2: #00d4b8;
+    --accent-glow: rgba(45, 108, 223, 0.35);
+    --ok: #2ecc71;
+    --warn: #f5a623;
+    --radius: 14px;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background:
+      radial-gradient(circle at 15% 0%, rgba(45,108,223,0.12), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(0,212,184,0.08), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+
+  /* subtle tech grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header { margin-bottom: 40px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    background: rgba(0,212,184,0.08);
+    border: 1px solid rgba(0,212,184,0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 8px var(--accent-2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    background: linear-gradient(135deg, #fff 0%, #b8c6e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .sub {
+    color: var(--text-dim);
+    font-size: 1rem;
+    max-width: 640px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    font-family: var(--mono);
+  }
+  .stat .n {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+    line-height: 1.1;
+  }
+  .stat .n.accent { color: var(--accent-2); }
+  .stat .l {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    text-decoration: none;
+    color: var(--text);
+    overflow: hidden;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent-glow), transparent 55%);
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    background: var(--panel-hover);
+    box-shadow: 0 14px 32px -12px rgba(45,108,223,0.35);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, rgba(45,108,223,0.18), rgba(0,212,184,0.08));
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(46,204,113,0.1);
+    color: var(--ok);
+    border: 1px solid rgba(46,204,113,0.25);
+    white-space: nowrap;
+    cursor: default;
+    position: relative;
+  }
+  .status-badge .sdot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor;
+  }
+  .status-badge.erro {
+    background: rgba(214,69,69,0.1);
+    color: #ff6b6b;
+    border-color: rgba(214,69,69,0.3);
+  }
+  .status-badge.semdados {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-faint);
+    border-color: var(--border);
+  }
+
+  /* tooltip for last-update timestamp */
+  [data-tip] { position: relative; }
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background: #060a12;
+    color: var(--text);
+    border: 1px solid var(--border-hover);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+    padding: 6px 10px;
+    border-radius: 7px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity .15s ease, transform .15s ease;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 0 8px 20px -6px rgba(0,0,0,0.6);
+  }
+  [data-tip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .update-line {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .update-line .udot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .update-line.ok .udot { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+  .update-line.erro .udot { background: #ff6b6b; box-shadow: 0 0 6px #ff6b6b; }
+  .update-line.semdados .udot { background: var(--text-faint); }
+
+  .card h2 {
+    font-size: 1.08rem;
+    font-weight: 650;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .card p.desc {
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--text-faint);
+  }
+
+  .card-foot .tag {
+    color: var(--accent-2);
+  }
+
+  .arrow {
+    font-size: 1rem;
+    color: var(--text-faint);
+    transition: transform .18s ease, color .18s ease;
+  }
+  .card:hover .arrow {
+    transform: translateX(3px);
+    color: var(--accent-2);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin: 44px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--text-faint);
+  }
+  footer a { color: var(--text-dim); text-decoration: none; }
+  footer a:hover { color: var(--accent-2); }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 36px 16px 56px; }
+    .stats { gap: 20px; }
+  }
 </style>
 </head>
 <body>
-<h1>Painéis EPROJ/SC</h1>
-<p>Páginas de monitoramento publicadas pela equipe de BI do EPROJ/SC.</p>
-<ul id="lista"><!-- gerado automaticamente conforme novos painéis são publicados --></ul>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow"><span class="dot"></span>EPROJ/SC · BI</span>
+    <h1>Painéis EPROJ/SC</h1>
+    <p class="sub">Central de monitoramento dos painéis de Business Intelligence publicados pela equipe de BI do EPROJ/SC.</p>
+
+    <div class="stats">
+      <div class="stat"><span class="n" id="stat-total">0</span><span class="l">Painéis publicados</span></div>
+      <div class="stat"><span class="n accent" id="stat-em-breve">0</span><span class="l">Em desenvolvimento</span></div>
+    </div>
+  </header>
+
+  <div class="section-label">Publicados</div>
+  <div class="grid" id="grid-publicados"></div>
+
+  <footer>
+    <span>Atualizado automaticamente conforme novos painéis são publicados</span>
+    <a href="paineis/status.html">Ver status das execuções →</a>
+  </footer>
+</div>
+
+<script>
+  // ─────────────────────────────────────────────────────────────
+  // Fonte de dados do dashboard. Para adicionar um novo painel
+  // publicado, inclua um objeto neste array — o card é gerado
+  // automaticamente. "icon" aceita qualquer emoji/caractere.
+  // ─────────────────────────────────────────────────────────────
+  const PAINEIS = [
+    {
+      nome: "BNDES · Monitoramento",
+      desc: "Monitoramento do contrato de financiamento BNDES — desembolsos, metas e acompanhamento financeiro.",
+      href: "paineis/bndes3.html",
+      icon: "🏦",
+      tag: "Financeiro",
+      statusKey: "BNDES" // nome do card correspondente em paineis/status.html
+    },
+    {
+      nome: "Galeria de Mapas SC",
+      desc: "Mapa interativo com os investimentos do Governo Estadual em Santa Catarina.",
+      href: "paineis/galeria-mapas.html",
+      icon: "🗺️",
+      tag: "Territorial",
+      statusKey: "GALERIA_MAPAS"
+    },
+    {
+      nome: "Monitoramento SEPLAN",
+      desc: "Acompanhamento do portfólio de projetos da Secretaria de Planejamento.",
+      href: "paineis/seplan.html",
+      icon: "📊",
+      tag: "Portfólio",
+      statusKey: "SEPLAN"
+    }
+  ];
+
+  // Painéis em desenvolvimento, sem link ainda — aparecem no grid
+  // como cards desabilitados quando preenchidos.
+  const EM_DESENVOLVIMENTO = [];
+
+  function cardPublicado(p) {
+    return `
+      <a class="card" href="${p.href}" data-statuskey="${p.statusKey}">
+        <div class="card-top">
+          <div class="icon">${p.icon}</div>
+          <span class="status-badge" data-role="badge"><span class="sdot"></span>Verificando…</span>
+        </div>
+        <h2>${p.nome}</h2>
+        <p class="desc">${p.desc}</p>
+        <div class="update-line" data-role="update"><span class="udot"></span>Carregando última atualização…</div>
+        <div class="card-foot">
+          <span class="tag">${p.tag}</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>`;
+  }
+
+  function cardEmBreve(p) {
+    return `
+      <div class="card" style="opacity:.55; cursor:default;">
+        <div class="card-top">
+          <div class="icon">${p.icon || "🧩"}</div>
+          <span class="status-badge" style="background:rgba(245,166,35,.1); color:var(--warn); border-color:rgba(245,166,35,.25);"><span class="sdot"></span>Em breve</span>
+        </div>
+        <h2>${p.nome}</h2>
+        <p class="desc">${p.desc || "Painel em desenvolvimento."}</p>
+        <div class="card-foot">
+          <span class="tag">${p.tag || "—"}</span>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById("grid-publicados").innerHTML = PAINEIS.map(cardPublicado).join("");
+  document.getElementById("stat-total").textContent = PAINEIS.length;
+  document.getElementById("stat-em-breve").textContent = EM_DESENVOLVIMENTO.length;
+
+  if (EM_DESENVOLVIMENTO.length > 0) {
+    const label = document.createElement("div");
+    label.className = "section-label";
+    label.textContent = "Em desenvolvimento";
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    grid.innerHTML = EM_DESENVOLVIMENTO.map(cardEmBreve).join("");
+    document.querySelector("footer").insertAdjacentElement("beforebegin", grid);
+    document.querySelector("footer").insertAdjacentElement("beforebegin", label);
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // Status de atualização: lê paineis/status.html (gerado a cada
+  // rodada por rodar_todos.py) e cruza pelo statusKey de cada
+  // painel para mostrar última rodada + se deu certo ou não.
+  // Em caso de falha de rede/parse, cada card cai em "sem dados"
+  // sem travar o resto do dashboard.
+  // ─────────────────────────────────────────────────────────────
+  function aplicarEstadoPadrao(motivo) {
+    document.querySelectorAll('[data-role="badge"]').forEach(el => {
+      el.className = "status-badge semdados";
+      el.innerHTML = '<span class="sdot"></span>Sem dados';
+      el.setAttribute("data-tip", motivo || "Não foi possível consultar o status de atualização.");
+    });
+    document.querySelectorAll('[data-role="update"]').forEach(el => {
+      el.className = "update-line semdados";
+      el.innerHTML = '<span class="udot"></span>Última atualização indisponível';
+    });
+  }
+
+  function textoLimpo(el) {
+    return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+
+  fetch("paineis/status.html", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("status.html HTTP " + r.status); return r.text(); })
+    .then(html => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const cards = Array.from(doc.querySelectorAll(".grid .card"));
+
+      // Monta um índice statusKey -> { status, ultimaRodada }
+      const porChave = {};
+      cards.forEach(card => {
+        const h3 = card.querySelector("h3");
+        if (!h3) return;
+        const badge = h3.querySelector(".badge");
+        const nomeChave = textoLimpo(h3).replace(textoLimpo(badge), "").trim();
+        let status = "semdados";
+        if (card.classList.contains("ok")) status = "ok";
+        else if (card.classList.contains("erro")) status = "erro";
+
+        const metas = Array.from(card.querySelectorAll(".meta"));
+        const metaRodada = metas.find(m => /Ultima rodada|Última rodada/i.test(m.textContent));
+        const ultimaRodada = metaRodada ? textoLimpo(metaRodada.querySelector("b")) : null;
+
+        const erroMsg = card.querySelector(".erro-msg");
+
+        porChave[nomeChave] = {
+          status,
+          ultimaRodada,
+          erroTexto: erroMsg ? textoLimpo(erroMsg) : null
+        };
+      });
+
+      const subGerado = doc.querySelector(".sub");
+      const geradoEm = subGerado ? textoLimpo(subGerado) : null;
+
+      PAINEIS.forEach(p => {
+        const info = porChave[p.statusKey];
+        const cardEl = document.querySelector(`.card[data-statuskey="${CSS.escape(p.statusKey)}"]`);
+        if (!cardEl) return;
+        const badgeEl = cardEl.querySelector('[data-role="badge"]');
+        const updateEl = cardEl.querySelector('[data-role="update"]');
+
+        if (!info) {
+          badgeEl.className = "status-badge semdados";
+          badgeEl.innerHTML = '<span class="sdot"></span>Sem dados';
+          badgeEl.setAttribute("data-tip", "Painel não encontrado no último status.html" + (geradoEm ? " (" + geradoEm + ")" : ""));
+          updateEl.className = "update-line semdados";
+          updateEl.innerHTML = '<span class="udot"></span>Sem registro de atualização';
+          return;
+        }
+
+        if (info.status === "ok") {
+          badgeEl.className = "status-badge";
+          badgeEl.innerHTML = '<span class="sdot"></span>Atualizado';
+          updateEl.className = "update-line ok";
+          updateEl.innerHTML = '<span class="udot"></span>Última atualização: ' + (info.ultimaRodada || "—");
+        } else if (info.status === "erro") {
+          badgeEl.className = "status-badge erro";
+          badgeEl.innerHTML = '<span class="sdot"></span>Falhou';
+          badgeEl.setAttribute("data-tip", "Última tentativa: " + (info.ultimaRodada || "—") + (info.erroTexto ? " — " + info.erroTexto.slice(0, 160) : ""));
+          updateEl.className = "update-line erro";
+          updateEl.innerHTML = '<span class="udot"></span>Falha na última atualização';
+        } else {
+          badgeEl.className = "status-badge semdados";
+          badgeEl.innerHTML = '<span class="sdot"></span>Sem dados';
+          badgeEl.setAttribute("data-tip", "Sem execuções registradas para este painel.");
+          updateEl.className = "update-line semdados";
+          updateEl.innerHTML = '<span class="udot"></span>Sem registro de atualização';
+        }
+      });
+    })
+    .catch(() => aplicarEstadoPadrao("Não foi possível carregar paineis/status.html."));
+</script>
 </body>
 </html>
