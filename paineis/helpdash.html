@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HelpDash · EPROJ/SC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+<style>
+:root{--ms-verde:#28a745;--ms-borda:#90c481;--ms-et:#d2edd5;--ms-claro:#dff5e1;
+ --verde:#28a745;--verde-t:#1b742f;--verde-h:#24983f;--claro:#e1f3e5;--claro2:#f3faf5;--borda:#90c481;
+ --ink:#212529;--ink2:#495057;--mut:#5f6b75;--hair:#dee2e6;--page:#f7f8f7;--surf:#fff;--bad:#a3281b;--warn:#8a5a00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--verde-t)}
+:focus-visible{outline:2px solid var(--verde-t);outline-offset:2px}
+.top{background:#fff;border-bottom:1px solid var(--hair)}
+.top .in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.marca{font-size:22px;font-weight:300;color:var(--verde-t);text-decoration:none}.marca b{font-weight:500}
+.marca small{font-size:14px;color:var(--mut);font-weight:400;margin-left:6px}
+.quem{margin-left:auto;font-size:13px;color:var(--ink2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 20px 48px}
+.cx{background:var(--surf);border:1px solid var(--hair);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.faixa{background:var(--verde);color:#fff;text-align:center;font-weight:500;padding:9px;border-radius:6px 6px 0 0}
+.abas{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.aba{border:0;background:none;padding:10px 14px;font-weight:500;color:var(--ink2);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.aba[aria-selected=true]{color:var(--verde-t);border-bottom-color:var(--verde)}
+.pane{padding:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}.f.s2{grid-column:span 2}.f.s4{grid-column:1/-1}
+label,.lb{font-size:13px;color:var(--ink)}
+input[type=text],input[type=email],input[type=search],input[type=date],input[type=password],select,textarea{border:1px solid var(--borda);border-radius:4px;padding:7px 10px;min-height:38px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:110px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--borda);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip small{display:block;font-size:11.5px;opacity:.8}
+.btn{background:var(--verde);color:#fff;border:0;border-radius:4px;padding:0 18px;min-height:40px;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--verde-h)}.btn:disabled{opacity:.6;cursor:default}
+.btn2{background:#fff;color:var(--verde-t);border:1px solid var(--verde-t);border-radius:4px;padding:0 14px;min-height:38px;font-weight:500;cursor:pointer}
+.lk{background:none;border:0;color:var(--verde-t);text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+.msg{padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:14px}
+.msg.ok{background:var(--claro);border:1px solid #b0d6a7}.msg.er{background:#fdecea;border:1px solid #f1b0a8;color:#7a1c12}.msg.in{background:#eef4fb;border:1px solid #c5d8ee}
+.nota{font-size:12.5px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.k{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:10px 14px}.k small{display:block;font-size:12.5px;color:var(--mut)}.k b{font-size:26px;font-weight:500;color:var(--verde-t)}.k.al b{color:var(--bad)}
+.filtros{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;margin-bottom:12px;align-items:start}
+.lay{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.tabw{flex:999 1 640px;min-width:0;overflow:auto;border:1px solid var(--hair);border-radius:6px;background:#fff;max-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{position:sticky;top:0;background:var(--verde);color:#fff;font-weight:500;text-align:left;padding:8px 10px;white-space:nowrap;cursor:pointer}
+td{padding:8px 10px;border-top:1px solid #eceff1;vertical-align:top}
+tr.lin{cursor:pointer}tr.lin:hover td{background:var(--claro2)}tr.lin.sel td{background:var(--claro)}
+.st{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;white-space:nowrap}
+.st-Novo{background:#e3eefb;color:#0b4a8b}.st-Triagem{background:#eef0f2;color:#3d4650}.st-Em-análise{background:#fff4d6;color:#6b4e00}.st-Em-andamento{background:var(--claro);color:var(--verde-t)}
+.st-Aguardando-solicitante{background:#fde7d9;color:#8a3b00}.st-Em-validação{background:#efe6fb;color:#5a2a91}.st-Concluído{background:#e6e9ec;color:#3d4650}.st-Cancelado{background:#f2f2f2;color:#6c757d;text-decoration:line-through}
+.alta{color:var(--bad);font-weight:500}.venc{color:var(--bad);font-weight:500}
+.det{flex:1 1 360px;background:#fff;border:1px solid var(--hair);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px;max-height:70vh;overflow:auto}
+.det h2{margin:0;font-size:18px;font-weight:500}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tl{border-left:2px solid #b0d6a7;margin:0;padding:0 0 0 12px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tl li{font-size:13.5px}.tl li small{display:block;color:var(--mut);font-size:12px}.tl li.int{opacity:.75}.tl li.int small::after{content:" · interno";}
+.card{border:1px solid var(--hair);border-radius:6px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16px;font-weight:500}
+.lista{display:flex;flex-direction:column;gap:12px}
+.estrelas{display:flex;gap:4px}.estrelas button{border:1px solid var(--borda);background:#fff;border-radius:4px;min-width:40px;min-height:36px;cursor:pointer}
+.estrelas button[aria-pressed=true]{background:var(--verde);color:#fff;border-color:var(--verde)}
+.hp{position:absolute;left:-9999px}
+footer{max-width:1280px;margin:0 auto;padding:0 20px 24px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.grid,.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.f.s2{grid-column:1/-1}}
+</style>
+<!--FILTRO_MULTI-->
+<style>
+/* Filtro de seleção múltipla no padrão do Projeta SC (Consultar Projetos › Avançada).
+   Arquivo comum a todos os painéis: Paineis/_comum/assets/filtro_multi.css */
+.ms{position:relative;width:100%}
+.ms-box{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:36px;padding:3px 58px 3px 6px;border:1px solid var(--ms-borda,#90c481);border-radius:4px;background:var(--surf,#fff);cursor:text;position:relative}
+.ms.aberto .ms-box,.ms-box:focus-within{border-color:var(--ms-verde,#28a745);box-shadow:0 0 0 1px var(--ms-verde,#28a745)}
+.ms-et{display:inline-flex;align-items:center;gap:2px;max-width:100%;background:var(--ms-et,#d2edd5);color:var(--ink,#212529);border-radius:3px;padding:1px 2px 1px 7px;font-size:12.5px;line-height:20px}
+.ms-et span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22ch}
+.ms-et button{border:0;background:none;padding:0 4px;font-size:15px;line-height:18px;color:var(--ink2,#3d4650);cursor:pointer;border-radius:2px}
+.ms-et button:hover{background:rgba(0,0,0,.1);color:#a3281b}
+.ms-in{flex:1 1 60px;min-width:60px;border:0!important;outline:0;box-shadow:none!important;background:transparent!important;height:26px!important;padding:0 4px!important;font:inherit;font-size:13.5px;color:var(--ink,#212529)}
+.ms-in::placeholder{color:var(--mut,#6c757d)}
+.ms-lp,.ms-cv{position:absolute;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut,#6c757d);cursor:pointer;padding:0;width:24px;height:24px;display:grid;place-items:center;font-size:16px;line-height:1}
+.ms-lp{right:30px}.ms-cv{right:4px;border-left:1px solid var(--hair,#dee2e6);border-radius:0;width:26px}
+.ms-lp:hover,.ms-cv:hover{color:var(--ink,#212529)}
+.ms-cv svg{width:14px;height:14px}
+.ms-lista{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 2px);max-height:280px;overflow:auto;margin:0;padding:4px 0;list-style:none;background:var(--surf,#fff);border:1px solid var(--hair,#dee2e6);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.ms-lista li{padding:7px 12px;font-size:13.5px;cursor:pointer;color:var(--ink,#212529)}
+.ms-lista li.at{background:var(--ms-claro,#dff5e1)}
+.ms-lista li.vz{color:var(--mut,#6c757d);cursor:default;background:none}
+.ms-lista mark{background:none;color:inherit;font-weight:700}
+.ms.unico.on .ms-in{flex:1 1 8px;min-width:8px}
+.ms.unico .ms-et{max-width:calc(100% - 14px)}
+.ms.unico .ms-et span{max-width:none}
+.ms [hidden],.ms-lista[hidden]{display:none!important}
+.ms .ms-in:focus{outline:none!important;box-shadow:none!important;border:0!important}
+</style>
+<script>
+/* Filtro de seleção múltipla no padrão do Projeta SC.
+   Arquivo comum a todos os painéis: Paineis/_comum/assets/filtro_multi.js
+   Uso:  const f = FiltroMulti(selectEl, {placeholder:'Selecione o Órgão', aoMudar: valores => {...}})
+         {unico:true} = um valor so por vez (mesmo visual, com busca)
+         {compat:true} = um valor so, e o <select> segue simples disparando 'change' (para paineis ainda nao ajustados)
+         f.valores()  -> ['3','7']   (os value das <option> marcadas)
+         f.definir(['3'])  f.limpar()  f.tirar('3')  f.recarregar() (depois de trocar as <option>)
+   O <select> original fica escondido e guarda os valores (multiple), então formulários e leituras antigas continuam valendo. */
+(function(){
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const todos=[];
+function FiltroMulti(sel,op){
+ if(sel.__fm){sel.__fm.trocarOpcoes(op);sel.__fm.recarregar();return sel.__fm} /* chamado de novo (ex.: dados recarregados): reaproveita */
+ op=op||{};
+ if(op.compat)op.unico=true; /* compat: o <select> continua simples e recebe o evento change de sempre (painel sem ajuste na logica) */
+ else{sel.multiple=true;
+ [...sel.options].forEach(o=>{if(!o.defaultSelected)o.selected=false})} /* um select simples marca a 1a opcao sozinho: aqui comeca sem nada */sel.hidden=true;sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
+ const rot=sel.id&&document.querySelector(`label[for="${sel.id}"]`);
+ const w=document.createElement('div');w.className='ms'+(op.unico?' unico':'');
+ w.innerHTML=`<div class="ms-box"><input class="ms-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"></div><button type="button" class="ms-lp" aria-label="Limpar este filtro" hidden>×</button><button type="button" class="ms-cv" aria-label="Abrir lista" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><ul class="ms-lista" role="listbox" aria-multiselectable="true" hidden></ul>`;
+ sel.after(w);
+ const box=w.querySelector('.ms-box'),inp=w.querySelector('.ms-in'),lp=w.querySelector('.ms-lp'),cv=w.querySelector('.ms-cv'),ul=w.querySelector('.ms-lista');
+ const lid=(sel.id||'ms'+todos.length)+'-lista';ul.id=lid;inp.setAttribute('aria-controls',lid);
+ if(rot){rot.htmlFor='';rot.addEventListener('click',()=>inp.focus());inp.setAttribute('aria-label',rot.textContent.trim())}
+ const ph=op.placeholder||'Selecione';
+ let OPS=[],at=0,vis=[];
+ const ler=()=>{OPS=[...sel.options].filter(o=>o.value!=='').map(o=>({v:o.value,t:o.textContent,n:norm(o.textContent)}))};
+ const valores=()=>[...sel.options].filter(o=>o.selected&&o.value!=='').map(o=>o.value);
+ const avisa=()=>{sel.dispatchEvent(new Event(op.compat?'change':'ms-mudou',{bubbles:!!op.compat}));if(op.aoMudar)op.aoMudar(valores())};
+ function etiquetas(){
+  ler(); /* as <option> podem ter mudado desde a ultima vez (painel que preenche depois) */
+  box.querySelectorAll('.ms-et').forEach(e=>e.remove());
+  const vs=valores();
+  vs.forEach(v=>{const o=OPS.find(x=>x.v===v);if(!o)return;const s=document.createElement('span');s.className='ms-et';
+   s.innerHTML=`<span title="${esc(o.t)}">${esc(o.t)}</span><button type="button" aria-label="Tirar ${esc(o.t)}" data-v="${esc(v)}">×</button>`;box.insertBefore(s,inp)});
+  inp.placeholder=vs.length?'':ph;lp.hidden=!vs.length;w.classList.toggle('on',vs.length>0)}
+ function lista(){
+  const q=norm(inp.value.trim()),vs=new Set(valores());
+  vis=OPS.filter(o=>!vs.has(o.v)&&(!q||o.n.includes(q))).slice(0,300);
+  if(at>=vis.length)at=Math.max(0,vis.length-1);
+  ul.innerHTML=vis.length?vis.map((o,i)=>{let t=esc(o.t);if(q){const k=o.n.indexOf(q);if(k>=0)t=esc(o.t.slice(0,k))+'<mark>'+esc(o.t.slice(k,k+q.length))+'</mark>'+esc(o.t.slice(k+q.length))}
+   return `<li role="option" id="${lid}-${i}" data-i="${i}" class="${i===at?'at':''}" aria-selected="false">${t}</li>`}).join(''):`<li class="vz">${OPS.length&&vs.size===OPS.length?'Todos já selecionados':'Nada encontrado'}</li>`;
+  inp.setAttribute('aria-activedescendant',vis.length?`${lid}-${at}`:'')}
+ const abre=()=>{if(!ul.hidden)return;ler();todos.forEach(t=>t!==api&&t.fecha());ul.hidden=false;w.classList.add('aberto');inp.setAttribute('aria-expanded','true');at=0;lista()};
+ const fecha=()=>{ul.hidden=true;w.classList.remove('aberto');inp.setAttribute('aria-expanded','false');inp.value=''};
+ function marca(v,on){if(op.compat){valorNativo(on?v:'');etiquetas();avisa();return}
+  if(on&&op.unico)[...sel.options].forEach(x=>x.selected=false);const o=[...sel.options].find(x=>x.value===v);if(o)o.selected=on;etiquetas();avisa()}
+ const VD=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+ const valorNativo=v=>VD.set.call(sel,v);
+ if(op.compat)Object.defineProperty(sel,'value',{configurable:true,get(){return VD.get.call(sel)},set(v){VD.set.call(sel,v);etiquetas()}}); /* o painel muda o valor por codigo (limpar, clique no grafico): a caixa acompanha */
+ function escolhe(i){const o=vis[i];if(!o)return;inp.value='';marca(o.v,true);if(op.unico){fecha();return}lista();inp.focus()}
+ box.addEventListener('mousedown',e=>{if(e.target.closest('.ms-et button'))return;e.preventDefault();inp.focus();ul.hidden?abre():null});
+ cv.addEventListener('mousedown',e=>{e.preventDefault();if(ul.hidden){inp.focus();abre()}else fecha()});
+ box.addEventListener('click',e=>{const b=e.target.closest('.ms-et button');if(b){marca(b.dataset.v,false);if(!ul.hidden)lista()}});
+ lp.addEventListener('click',()=>{if(op.compat)valorNativo('');else[...sel.options].forEach(o=>o.selected=false);etiquetas();avisa();if(!ul.hidden)lista()});
+ ul.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li[data-i]');if(li)escolhe(+li.dataset.i)});
+ ul.addEventListener('mousemove',e=>{const li=e.target.closest('li[data-i]');if(li&&+li.dataset.i!==at){at=+li.dataset.i;ul.querySelectorAll('li').forEach((x,i)=>x.classList.toggle('at',i===at))}});
+ inp.addEventListener('focus',abre);
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(!w.contains(document.activeElement))fecha()},120));
+ inp.addEventListener('input',()=>{abre();at=0;lista()});
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();abre();at=Math.min(at+1,vis.length-1);lista();ul.querySelector('.at')?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='ArrowUp'){e.preventDefault();at=Math.max(at-1,0);lista();ul.querySelector('.at')?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){if(!ul.hidden&&vis.length){e.preventDefault();escolhe(at)}}
+  else if(e.key==='Escape'){if(!ul.hidden){e.stopPropagation();fecha()}}
+  else if(e.key==='Backspace'&&!inp.value){const vs=valores();if(vs.length){marca(vs[vs.length-1],false);if(!ul.hidden)lista()}}});
+ const api={el:sel,fecha,valores,trocarOpcoes(o){op=o||{}},
+  definir(vs){const s=new Set(vs.map(String));if(op.compat){valorNativo(vs.length?String(vs[0]):'');etiquetas();return}[...sel.options].forEach(o=>o.selected=s.has(o.value));etiquetas()},
+  limpar(){if(op.compat)valorNativo('');else[...sel.options].forEach(o=>o.selected=false);etiquetas()},
+  tirar(v){marca(String(v),false)},
+  recarregar(){ler();etiquetas();if(!ul.hidden)lista()}};
+ ler();etiquetas();todos.push(api);sel.__fm=api;return api}
+document.addEventListener('mousedown',e=>{todos.forEach(t=>{if(!t.el.nextElementSibling?.contains(e.target))t.fecha()})},true); /* captura: roda antes da lista ser redesenhada */
+window.FiltroMulti=FiltroMulti;
+})();
+</script>
+<!--/FILTRO_MULTI-->
+</head>
+<body>
+<div class="top"><div class="in">
+ <a class="marca" href="#" onclick="return false">Projeta<b>SC</b><small>· HelpDash dos painéis de BI</small></a>
+ <div class="quem" id="quem"></div>
+</div></div>
+
+<div class="wrap">
+ <div class="cx">
+  <div class="faixa">HelpDash · pedidos, dúvidas e melhorias dos painéis do EPROJ/SC</div>
+  <div class="abas" role="tablist">
+   <button class="aba" role="tab" id="t-abrir" aria-controls="p-abrir" aria-selected="true">Abrir pedido</button>
+   <button class="aba" role="tab" id="t-meus" aria-controls="p-meus" aria-selected="false">Meus pedidos</button>
+   <button class="aba" role="tab" id="t-equipe" aria-controls="p-equipe" aria-selected="false">Equipe EPROJ</button>
+  </div>
+  <div id="cfg" class="msg in" style="margin:14px 18px 0" hidden>O HelpDash ainda não está ligado à planilha: falta colar o endereço do Apps Script em <code>API_URL</code> no arquivo da página.</div>
+
+  <!-- ===== abrir ===== -->
+  <section class="pane" id="p-abrir" role="tabpanel">
+   <div id="ab-msg"></div>
+   <form id="fa" novalidate>
+    <div class="grid">
+     <div class="f s4" id="ident-ok" hidden><span class="lb">Solicitante</span><div class="msg ok" style="margin:0" id="ident-txt"></div></div>
+     <div class="f" data-anon><label for="a-nome">Seu nome</label><input type="text" id="a-nome" autocomplete="name" maxlength="120"></div>
+     <div class="f" data-anon><label for="a-email">E-mail institucional</label><input type="email" id="a-email" autocomplete="email" maxlength="120"></div>
+     <div class="f s2" data-anon><label for="a-orgao">Órgão / setor</label><input type="text" id="a-orgao" placeholder="Ex.: SIE / DIOP" maxlength="120"></div>
+     <div class="f s4"><span class="lb">O que você precisa?</span><div class="chips" id="a-serv" role="group" aria-label="Serviço"></div><span class="nota" id="a-serv-d"></span></div>
+     <div class="f s2"><label for="a-painel">Painel</label><select id="a-painel"></select></div>
+     <div class="f s2"><label for="a-titulo">Título do pedido</label><input type="text" id="a-titulo" maxlength="140" placeholder="Em poucas palavras"></div>
+     <div class="f s4"><label for="a-desc">Descreva</label><textarea id="a-desc" maxlength="4000" placeholder="O que deve mudar, onde aparece e, se for um dado errado, qual o projeto e o valor certo."></textarea></div>
+     <div class="f s2"><span class="lb">Para quando?</span><div class="chips" id="a-urg" role="group" aria-label="Urgência"></div></div>
+     <div class="f s2"><span class="lb">Quem é afetado?</span><div class="chips" id="a-imp" role="group" aria-label="Impacto"></div></div>
+     <div class="f s2"><label for="a-anexo">Link de um print ou arquivo (opcional)</label><input type="text" id="a-anexo" maxlength="400" placeholder="Link do Drive, SharePoint ou SGPe"></div>
+     <div class="f" id="a-origem-f" hidden><label for="a-origem">Origem</label><select id="a-origem"><option>E-mail</option><option>Reunião</option><option>Formulário</option><option>Automático</option></select></div>
+     <input class="hp" type="text" id="a-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap">
+     <button class="btn" type="submit" id="a-env">Enviar pedido</button>
+     <span class="nota">Você recebe a confirmação por e-mail, com um link para acompanhar o pedido.</span>
+    </div>
+   </form>
+  </section>
+
+  <!-- ===== meus ===== -->
+  <section class="pane" id="p-meus" role="tabpanel" hidden>
+   <div id="me-msg"></div>
+   <div id="me-login" hidden>
+    <p style="margin-top:0">Para ver seus pedidos, entre pelo Projeta ou receba um link de acesso no seu e-mail.</p>
+    <form id="fl" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;max-width:560px" novalidate>
+     <div class="f" style="flex:1 1 260px"><label for="l-email">E-mail usado nos pedidos</label><input type="email" id="l-email" autocomplete="email"></div>
+     <button class="btn" type="submit">Receber link</button>
+    </form>
+   </div>
+   <div class="lista" id="me-lista"></div>
+  </section>
+
+  <!-- ===== equipe ===== -->
+  <section class="pane" id="p-equipe" role="tabpanel" hidden>
+   <div id="eq-msg"></div>
+   <form id="fk" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;max-width:640px" novalidate>
+    <div class="f" style="flex:1 1 200px"><label for="k-chave">Chave da equipe</label><input type="password" id="k-chave" autocomplete="current-password"></div>
+    <div class="f" style="flex:1 1 180px"><label for="k-quem">Seu nome (aparece no histórico)</label><input type="text" id="k-quem" maxlength="80"></div>
+    <button class="btn" type="submit">Entrar</button>
+   </form>
+   <div id="eq" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="filtros">
+     <div class="f"><label for="q-st">Status</label><select id="q-st" multiple></select></div>
+     <div class="f"><label for="q-sv">Serviço</label><select id="q-sv" multiple></select></div>
+     <div class="f"><label for="q-pn">Painel</label><select id="q-pn" multiple></select></div>
+     <div class="f"><label for="q-pr">Prioridade</label><select id="q-pr" multiple></select></div>
+     <div class="f"><label for="q-rs">Responsável</label><select id="q-rs" multiple></select></div>
+     <div class="f"><label for="q-tx">Buscar</label><input type="search" id="q-tx" placeholder="Nº, solicitante, texto"></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+     <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="q-ab" checked style="accent-color:var(--verde)"> Só em aberto</label>
+     <button class="lk" type="button" id="q-limpa">Limpar filtros</button>
+     <span class="nota" id="q-n"></span>
+     <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn2" type="button" id="b-novo">Registrar pedido recebido por e-mail ou reunião</button>
+      <button class="btn2" type="button" id="b-csv">Exportar CSV</button>
+      <button class="btn2" type="button" id="b-atu">Atualizar</button>
+     </span>
+    </div>
+    <div class="lay">
+     <div class="tabw"><table><thead><tr>
+      <th data-o="Nº">Nº</th><th data-o="Aberto em">Aberto</th><th data-o="Status">Status</th><th data-o="Prioridade">Prior.</th><th data-o="Serviço">Serviço</th><th data-o="Painel">Painel</th><th data-o="Título">Pedido</th><th data-o="Solicitante">Solicitante</th><th data-o="Responsável">Resp.</th><th data-o="Prazo">Prazo</th>
+     </tr></thead><tbody id="tb"></tbody></table></div>
+     <aside class="det" id="det" hidden></aside>
+    </div>
+   </div>
+  </section>
+ </div>
+</div>
+<footer><span>HelpDash · EPROJ/SC · SEPLAN</span><span id="rod"></span></footer>
+
+<script>
+/* ======= CONFIGURAÇÃO =======
+   API_URL: endereço do Apps Script (Implantar > App da Web), termina em /exec. */
+const API_URL = '';
+/* ============================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const dt=s=>s?String(s).slice(8,10)+'/'+String(s).slice(5,7)+'/'+String(s).slice(0,4):'';
+const dth=s=>s?dt(s)+' '+String(s).slice(11,16):'';
+const hoje=new Date().toISOString().slice(0,10);
+const STATUS=['Novo','Triagem','Em análise','Em andamento','Aguardando solicitante','Em validação','Concluído','Cancelado'];
+const FIM=['Concluído','Cancelado'];
+const URG=['Sem pressa','Esta semana','Urgente'],IMP=['Uma pessoa','Um órgão','Muitos órgãos'];
+const st=s=>`<span class="st st-${esc(String(s).replace(/ /g,'-'))}">${esc(s)}</span>`;
+const guarda={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- API ---------- */
+async function api(p){
+ if(!API_URL||API_URL.startsWith('__'))throw new Error('O HelpDash ainda não está ligado à planilha.');
+ const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(p)});   /* text/plain: sem pré-verificação de CORS */
+ const j=await r.json();if(!j.ok)throw new Error(j.erro||'Erro no servidor');return j}
+const aviso=(id,tipo,txt)=>{$(id).innerHTML=txt?`<div class="msg ${tipo}" role="status">${esc(txt)}</div>`:''};
+
+/* ---------- identificação ---------- */
+let TOKEN=null,EU=null,CAT={servicos:[],paineis:[]};
+(function(){const u=new URL(location.href),t=u.searchParams.get('t');
+ if(t){guarda.set('hd_t',t);u.searchParams.delete('t');history.replaceState(null,'',u.pathname+(u.search?u.search:'')+u.hash)}
+ TOKEN=guarda.get('hd_t')})();
+function mostraQuem(){
+ const q=$('#quem');
+ if(EU){q.innerHTML=`<span>${esc(EU.nome||EU.email)}${EU.orgao?' · '+esc(EU.orgao):''}</span><button class="lk" type="button" id="sair">Sair</button>`;$('#sair').onclick=()=>{guarda.set('hd_t',null);TOKEN=null;EU=null;mostraQuem();formIdent();carregaMeus()}}
+ else q.innerHTML='<span>Não identificado</span>'}
+function formIdent(){
+ document.querySelectorAll('[data-anon]').forEach(e=>e.hidden=!!EU);
+ $('#ident-ok').hidden=!EU;
+ if(EU)$('#ident-txt').textContent=(EU.nome||'')+(EU.nome?' · ':'')+EU.email+(EU.orgao?' · '+EU.orgao:'')+(EU.uid?' · ID Projeta '+EU.uid:'')}
+
+/* ---------- abas ---------- */
+const ABAS=['abrir','meus','equipe'];
+function vai(a){ABAS.forEach(x=>{$('#t-'+x).setAttribute('aria-selected',x===a);$('#p-'+x).hidden=x!==a});
+ if(a==='meus')carregaMeus();if(a==='equipe'&&CHAVE)carregaEquipe();
+ try{history.replaceState(null,'','#'+a)}catch(e){}}
+ABAS.forEach(x=>$('#t-'+x).onclick=()=>vai(x));
+
+/* ---------- formulário ---------- */
+let SERV='',URGV='Sem pressa',IMPV='Uma pessoa';
+function chips(el,vals,cur,fn,desc){el.innerHTML=vals.map(v=>`<button type="button" class="chip" aria-pressed="${v===cur}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;fn(b.dataset.v);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}}
+function montaForm(){
+ const sv=CAT.servicos.map(s=>s['Serviço']);
+ chips($('#a-serv'),sv,SERV,v=>{SERV=v;const s=CAT.servicos.find(x=>x['Serviço']===v);$('#a-serv-d').textContent=s?s['Quando usar']+(s['1ª resposta (dias úteis)']?` · primeira resposta em até ${s['1ª resposta (dias úteis)']} dia(s) útil(eis)`:''):''});
+ chips($('#a-urg'),URG,URGV,v=>URGV=v);chips($('#a-imp'),IMP,IMPV,v=>IMPV=v);
+ const pq=new URL(location.href).searchParams.get('painel');
+ $('#a-painel').innerHTML='<option value="">Selecione</option>'+CAT.paineis.map(p=>`<option value="${esc(p['Painel'])}"${pq&&(String(p['ID'])===pq||p['Painel']===pq)?' selected':''}>${esc(p['Painel'])}${/^\d+$/.test(p['ID'])?' (ID '+esc(p['ID'])+')':''}</option>`).join('');
+ const sq=new URL(location.href).searchParams.get('servico');if(sq){const b=[...$('#a-serv').children].find(x=>norm(x.dataset.v).startsWith(norm(sq)));if(b)b.click()}
+ if(window.FiltroMulti)FiltroMulti($('#a-painel'),{compat:true,placeholder:'Selecione'})}
+$('#fa').onsubmit=async e=>{e.preventDefault();aviso('#ab-msg','','');
+ const p={acao:'abrir',t:TOKEN||'',nome:$('#a-nome').value,email:$('#a-email').value,orgao:$('#a-orgao').value,servico:SERV,painel:$('#a-painel').value,
+  titulo:$('#a-titulo').value,descricao:$('#a-desc').value,urgencia:URGV,impacto:IMPV,anexo:$('#a-anexo').value,site:$('#a-site').value};
+ if(MODO_EQUIPE){p.chave=CHAVE;p.origem=$('#a-origem').value;p.t=''}
+ const falta=[];if(!EU&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email))falta.push('e-mail');if(!p.servico)falta.push('o que você precisa');if(!p.titulo.trim())falta.push('título');if(p.descricao.trim().length<10)falta.push('descrição (10 caracteres ou mais)');
+ if(falta.length){aviso('#ab-msg','er','Falta preencher: '+falta.join(', ')+'.');return}
+ const b=$('#a-env');b.disabled=true;b.textContent='Enviando…';
+ try{const r=await api(p);aviso('#ab-msg','ok',`Pedido ${r.num} registrado. ${MODO_EQUIPE?'Ele já aparece na fila.':'A confirmação vai para '+(EU?EU.email:p.email)+', com o link para acompanhar.'}`);
+  $('#a-titulo').value='';$('#a-desc').value='';$('#a-anexo').value='';if(MODO_EQUIPE){MODO_EQUIPE=false;$('#a-origem-f').hidden=true;formIdent();carregaEquipe()}}
+ catch(x){aviso('#ab-msg','er',x.message)}finally{b.disabled=false;b.textContent='Enviar pedido'}};
+
+/* ---------- meus pedidos ---------- */
+let MEUS=null;
+async function carregaMeus(){
+ aviso('#me-msg','','');$('#me-login').hidden=!!TOKEN;$('#me-lista').innerHTML='';
+ if(!TOKEN)return;
+ $('#me-lista').innerHTML='<p class="nota">Carregando…</p>';
+ try{MEUS=await api({acao:'meus',t:TOKEN});EU=MEUS.usuario;mostraQuem();formIdent();desenhaMeus()}
+ catch(x){$('#me-lista').innerHTML='';aviso('#me-msg','er',x.message);if(/link/i.test(x.message)){guarda.set('hd_t',null);TOKEN=null;$('#me-login').hidden=false}}}
+function desenhaMeus(){
+ const H=MEUS.historico;
+ $('#me-lista').innerHTML=MEUS.pedidos.length?MEUS.pedidos.map(p=>{const h=H.filter(x=>x['Nº']===p['Nº']);
+  return `<article class="card"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(p['Nº'])} · ${esc(p['Título'])}</h3>${st(p['Status'])}<span class="nota" style="margin-left:auto">aberto em ${dt(p['Aberto em'])}${p['Prazo']?' · previsão '+dt(p['Prazo']):''}</span></div>
+  <div class="nota">${esc(p['Serviço'])}${p['Painel']?' · '+esc(p['Painel']):''}</div>
+  <details><summary>Histórico (${h.length})</summary><ul class="tl" style="margin-top:8px">${h.map(x=>`<li><small>${dth(x['Quando'])} · ${esc(x['Quem'])} · ${esc(x['Tipo'])}</small>${esc(x['Detalhe'])}</li>`).join('')}</ul></details>
+  ${FIM.includes(p['Status'])?(p['Status']==='Concluído'?`<div><span class="lb">${p['Nota (1 a 5)']?'Sua nota: '+esc(p['Nota (1 a 5)'])+' · pode mudar':'Resolveu? Dê uma nota'}</span><div class="estrelas" data-n="${esc(p['Nº'])}">${[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="${String(p['Nota (1 a 5)'])===String(n)}" data-nota="${n}" aria-label="Nota ${n}">${n}</button>`).join('')}</div></div>`:'')
+   :`<form class="fc" data-n="${esc(p['Nº'])}" style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" maxlength="2000" placeholder="${p['Status']==='Aguardando solicitante'?'A equipe aguarda sua resposta: escreva aqui':'Mandar uma mensagem sobre este pedido'}" style="flex:1 1 300px" aria-label="Mensagem para a equipe"><button class="btn2" type="submit">Enviar</button></form>`}
+  </article>`}).join(''):'<p>Você ainda não tem pedidos. Use a aba Abrir pedido.</p>'}
+$('#me-lista').addEventListener('submit',async e=>{e.preventDefault();const f=e.target.closest('form.fc');if(!f)return;const i=f.querySelector('input');if(!i.value.trim())return;
+ try{await api({acao:'comentar',t:TOKEN,num:f.dataset.n,texto:i.value});await carregaMeus();aviso('#me-msg','ok','Mensagem enviada à equipe.')}catch(x){aviso('#me-msg','er',x.message)}});
+$('#me-lista').addEventListener('click',async e=>{const b=e.target.closest('button[data-nota]');if(!b)return;const n=b.closest('.estrelas').dataset.n;
+ const c=prompt('Quer deixar um comentário? (opcional)')||'';
+ try{await api({acao:'avaliar',t:TOKEN,num:n,nota:+b.dataset.nota,comentario:c});await carregaMeus();aviso('#me-msg','ok','Obrigado pela avaliação.')}catch(x){aviso('#me-msg','er',x.message)}});
+$('#fl').onsubmit=async e=>{e.preventDefault();try{await api({acao:'link',email:$('#l-email').value});aviso('#me-msg','ok','Se houver pedidos com esse e-mail, o link chega em alguns minutos. Confira também o lixo eletrônico.')}catch(x){aviso('#me-msg','er',x.message)}};
+
+/* ---------- equipe ---------- */
+let CHAVE=null,QUEM='',DADOS=null,SEL=null,ORD={k:'Nº',d:-1},MODO_EQUIPE=false;const FM={};
+try{CHAVE=sessionStorage.getItem('hd_k');QUEM=guarda.get('hd_quem')||''}catch(e){}
+$('#k-quem').value=QUEM;
+$('#fk').onsubmit=async e=>{e.preventDefault();CHAVE=$('#k-chave').value;QUEM=$('#k-quem').value.trim();guarda.set('hd_quem',QUEM);await carregaEquipe()};
+async function carregaEquipe(){
+ aviso('#eq-msg','','');
+ try{DADOS=await api({acao:'lista',chave:CHAVE});try{sessionStorage.setItem('hd_k',CHAVE)}catch(e){}
+  $('#fk').hidden=true;$('#eq').hidden=false;montaFiltros();desenhaEquipe()}
+ catch(x){aviso('#eq-msg','er',x.message);$('#fk').hidden=false;$('#eq').hidden=true;try{sessionStorage.removeItem('hd_k')}catch(e){};CHAVE=null}}
+function opts(id,vals){const el=$(id),cur=FM[id]?FM[id].valores():[];el.innerHTML=[...new Set(vals.filter(Boolean))].map(v=>`<option value="${esc(v)}"${cur.includes(v)?' selected':''}>${esc(v)}</option>`).join('');
+ if(window.FiltroMulti){if(!FM[id])FM[id]=FiltroMulti(el,{placeholder:'Selecione',aoMudar:()=>desenhaEquipe()});else{FM[id].recarregar();FM[id].definir(cur)}}else el.onchange=desenhaEquipe}
+function montaFiltros(){const P=DADOS.pedidos;
+ opts('#q-st',STATUS);opts('#q-sv',P.map(p=>p['Serviço']).concat(DADOS.servicos.map(s=>s['Serviço'])));opts('#q-pn',P.map(p=>p['Painel']).sort());opts('#q-pr',['Alta','Média','Baixa','(sem prioridade)']);opts('#q-rs',P.map(p=>p['Responsável']||'(sem responsável)').sort())}
+const vals=id=>FM[id]?FM[id].valores():[...$(id).selectedOptions].map(o=>o.value);
+function filtrados(){const q=norm($('#q-tx').value),ab=$('#q-ab').checked,f={st:vals('#q-st'),sv:vals('#q-sv'),pn:vals('#q-pn'),pr:vals('#q-pr'),rs:vals('#q-rs')};
+ return DADOS.pedidos.filter(p=>(!ab||!FIM.includes(p['Status']))&&(!f.st.length||f.st.includes(p['Status']))&&(!f.sv.length||f.sv.includes(p['Serviço']))&&(!f.pn.length||f.pn.includes(p['Painel']))
+  &&(!f.pr.length||f.pr.includes(p['Prioridade']||'(sem prioridade)'))&&(!f.rs.length||f.rs.includes(p['Responsável']||'(sem responsável)'))
+  &&(!q||norm([p['Nº'],p['Título'],p['Descrição'],p['Solicitante'],p['E-mail'],p['Órgão / setor']].join(' ')).includes(q)))}
+const horas=(a,b)=>(new Date(b)-new Date(a))/36e5;
+function diasUteis(a,b){let d=new Date(String(a).slice(0,10)+'T12:00'),f=new Date(String(b).slice(0,10)+'T12:00'),n=0;while(d<f){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n++}return n}
+function desenhaEquipe(){
+ const P=DADOS.pedidos,ab=P.filter(p=>!FIM.includes(p['Status']));
+ const r1=P.filter(p=>p['1ª resposta em']).map(p=>diasUteis(p['Aberto em'],p['1ª resposta em']));
+ const so=P.filter(p=>p['Concluído em']&&p['Status']==='Concluído').map(p=>diasUteis(p['Aberto em'],p['Concluído em']));
+ const nt=P.map(p=>+p['Nota (1 a 5)']).filter(x=>x>0);const med=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toLocaleString('pt-BR',{maximumFractionDigits:1}):'—';
+ const venc=ab.filter(p=>p['Prazo']&&String(p['Prazo']).slice(0,10)<hoje).length;
+ $('#kpis').innerHTML=[['Novos (sem triagem)',P.filter(p=>p['Status']==='Novo').length],['Em aberto',ab.length],['Aguardando solicitante',P.filter(p=>p['Status']==='Aguardando solicitante').length],['Prazo vencido',venc,venc>0],['1ª resposta (dias úteis, média)',med(r1)],['Nota média ('+nt.length+')',med(nt)]]
+  .map(([l,v,a])=>`<div class="k${a?' al':''}"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('');
+ let L=filtrados();const k=ORD.k;L.sort((a,b)=>String(a[k]||'').localeCompare(String(b[k]||''),'pt-BR',{numeric:true})*ORD.d);
+ $('#q-n').textContent=L.length+' de '+P.length+' pedidos';
+ $('#tb').innerHTML=L.map(p=>{const v=p['Prazo']&&!FIM.includes(p['Status'])&&String(p['Prazo']).slice(0,10)<hoje;
+  return `<tr class="lin${p['Nº']===SEL?' sel':''}" data-n="${esc(p['Nº'])}" tabindex="0"><td><b>${esc(p['Nº'])}</b></td><td>${dt(p['Aberto em'])}</td><td>${st(p['Status'])}</td><td class="${p['Prioridade']==='Alta'?'alta':''}">${esc(p['Prioridade'])}</td><td>${esc(p['Serviço'])}</td><td>${esc(p['Painel'])}</td><td style="max-width:320px">${esc(p['Título'])}</td><td>${esc(p['Solicitante']||p['E-mail'])}<br><span class="nota">${esc(p['Órgão / setor'])}</span></td><td>${esc(p['Responsável'])}</td><td class="${v?'venc':''}">${dt(p['Prazo'])}</td></tr>`}).join('')||'<tr><td colspan="10">Nenhum pedido com esses filtros.</td></tr>';
+ desenhaDet()}
+function desenhaDet(){
+ const d=$('#det'),p=DADOS&&DADOS.pedidos.find(x=>x['Nº']===SEL);if(!p){d.hidden=true;return}d.hidden=false;
+ const h=DADOS.historico.filter(x=>x['Nº']===SEL);
+ const sel=(c,ops)=>`<select data-c="${c}">${['',...ops].map(o=>`<option${String(p[c]||'')===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ const resps=[...new Set(DADOS.pedidos.map(x=>x['Responsável']).filter(Boolean).concat(QUEM?[QUEM]:[]))];
+ d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h2>${esc(p['Nº'])} · ${esc(p['Título'])}</h2><button class="lk" type="button" id="d-x" aria-label="Fechar detalhe" style="font-size:20px;text-decoration:none">×</button></div>
+ <div class="nota">${esc(p['Solicitante'])} · <a href="mailto:${esc(p['E-mail'])}">${esc(p['E-mail'])}</a> · ${esc(p['Órgão / setor'])}${p['ID Projeta']?' · ID Projeta '+esc(p['ID Projeta']):''}<br>Origem: ${esc(p['Origem'])} · urgência pedida: ${esc(p['Urgência pedida'])||'—'} · aberto ${dth(p['Aberto em'])}</div>
+ <div style="white-space:pre-wrap">${esc(p['Descrição'])}</div>${p['Anexo (link)']?`<a href="${esc(p['Anexo (link)'])}" target="_blank" rel="noopener">Anexo</a>`:''}
+ <div class="g2">
+  <div class="f"><span class="lb">Status</span>${sel('Status',STATUS)}</div><div class="f"><span class="lb">Prioridade</span>${sel('Prioridade',['Alta','Média','Baixa'])}</div>
+  <div class="f"><span class="lb">Impacto</span>${sel('Impacto',IMP.slice().reverse())}</div><div class="f"><span class="lb">Esforço</span>${sel('Esforço',['P','M','G'])}</div>
+  <div class="f"><span class="lb">Responsável</span><input type="text" data-c="Responsável" list="dl-resp" value="${esc(p['Responsável'])}"><datalist id="dl-resp">${resps.map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div>
+  <div class="f"><span class="lb">Prazo</span><input type="date" data-c="Prazo" value="${esc(String(p['Prazo']||'').slice(0,10))}"></div>
+  <div class="f"><span class="lb">Serviço</span>${sel('Serviço',DADOS.servicos.map(s=>s['Serviço']))}</div><div class="f"><span class="lb">Painel</span>${sel('Painel',DADOS.paineis.map(s=>s['Painel']))}</div>
+  <div class="f" style="grid-column:1/-1"><span class="lb">Vínculo (roadmap ou duplicado de outro Nº)</span><input type="text" data-c="Vínculo" value="${esc(p['Vínculo'])}"></div>
+ </div>
+ <div class="f"><label for="d-resp">Resposta ao solicitante (vai por e-mail)</label><textarea id="d-resp" style="min-height:70px"></textarea></div>
+ <div class="f"><label for="d-nota">Nota interna (só a equipe vê)</label><input type="text" id="d-nota"></div>
+ <div style="display:flex;gap:10px;align-items:center"><button class="btn" type="button" id="d-salva">Salvar</button><span class="nota" id="d-ok"></span></div>
+ ${p['Nota (1 a 5)']?`<div class="msg ok" style="margin:0">Avaliação do solicitante: <b>${esc(p['Nota (1 a 5)'])}</b>${p['Comentário da avaliação']?' · '+esc(p['Comentário da avaliação']):''}</div>`:''}
+ <div><span class="lb">Histórico</span><ul class="tl" style="margin-top:6px">${h.slice().reverse().map(x=>`<li class="${x['Visível ao solicitante']==='Não'?'int':''}"><small>${dth(x['Quando'])} · ${esc(x['Quem'])} · ${esc(x['Tipo'])}</small>${esc(x['Detalhe'])}</li>`).join('')}</ul></div>`;
+ $('#d-x').onclick=()=>{SEL=null;desenhaEquipe()};
+ $('#d-salva').onclick=async()=>{const campos={};d.querySelectorAll('[data-c]').forEach(el=>{const c=el.dataset.c,v=el.value;if(String(v)!==String(c==='Prazo'?String(p[c]||'').slice(0,10):(p[c]||'')))campos[c]=v});
+  const resposta=$('#d-resp').value.trim(),nota=$('#d-nota').value.trim();
+  if(!Object.keys(campos).length&&!resposta&&!nota){$('#d-ok').textContent='Nada mudou.';return}
+  $('#d-salva').disabled=true;$('#d-ok').textContent='Salvando…';
+  try{await api({acao:'atualizar',chave:CHAVE,quem:QUEM,num:p['Nº'],campos,resposta,nota});DADOS=await api({acao:'lista',chave:CHAVE});montaFiltros();desenhaEquipe();$('#d-ok').textContent='Salvo.'+(resposta||campos.Status?' O solicitante foi avisado por e-mail.':'')}
+  catch(x){$('#d-ok').textContent=x.message;$('#d-salva').disabled=false}}}
+$('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-n]');if(!tr)return;SEL=tr.dataset.n;desenhaEquipe();$('#det').scrollTop=0});
+$('#tb').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-n]');if(tr){SEL=tr.dataset.n;desenhaEquipe()}}});
+document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-o]');if(!th)return;ORD=ORD.k===th.dataset.o?{k:ORD.k,d:-ORD.d}:{k:th.dataset.o,d:1};desenhaEquipe()});
+$('#q-tx').oninput=()=>desenhaEquipe();$('#q-ab').onchange=()=>desenhaEquipe();
+$('#q-limpa').onclick=()=>{Object.values(FM).forEach(f=>f.limpar());$('#q-tx').value='';desenhaEquipe()};
+$('#b-atu').onclick=()=>carregaEquipe();
+$('#b-novo').onclick=()=>{MODO_EQUIPE=true;$('#a-origem-f').hidden=false;document.querySelectorAll('[data-anon]').forEach(e=>e.hidden=false);$('#ident-ok').hidden=true;vai('abrir');aviso('#ab-msg','in','Registrando um pedido em nome do solicitante: preencha nome, e-mail e órgão dele.')};
+$('#b-csv').onclick=()=>{const cab=['Nº','Aberto em','Status','Prioridade','Serviço','Painel','Título','Solicitante','E-mail','Órgão / setor','Responsável','Prazo','1ª resposta em','Concluído em','Nota (1 a 5)'];
+ const L=[cab,...filtrados().map(p=>cab.map(c=>p[c]??''))].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L],{type:'text/csv;charset=utf-8'}));a.download='helpdash_pedidos_'+hoje+'.csv';a.click()};
+
+/* ---------- início ---------- */
+(async()=>{
+ if(!API_URL||API_URL.startsWith('__')){$('#cfg').hidden=false}
+ try{CAT=await api({acao:'catalogo'})}catch(x){aviso('#ab-msg','er',x.message)}
+ montaForm();
+ if(TOKEN){try{EU=(await api({acao:'eu',t:TOKEN})).usuario}catch(x){guarda.set('hd_t',null);TOKEN=null;aviso('#ab-msg','er',x.message)}}
+ mostraQuem();formIdent();
+ const h=location.hash.slice(1);vai(ABAS.includes(h)?h:'abrir');
+ $('#rod').textContent='Dados pessoais usados só para responder aos pedidos.';
+})();
+</script>
+</body>
+</html>
