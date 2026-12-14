@@ -7,16 +7,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
 <style>
 /* ===== Padrão visual EPROJ (modelo: painéis 21 e Rede NUPROJ) =====
    Faixa institucional com as marcas do Governo de SC, SEPLAN e EPROJ (versão negativa no tema escuro, como no manual);
    barra fixa com título, navegação por seção e filtros; seções numeradas; faixa de indicadores com destaque verde. */
-:root{color-scheme:light;
- --f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
- --fc:"Barlow Semi Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+:root{--ms-verde:#28a745;--ms-borda:#90c481;--ms-et:#d2edd5;--ms-claro:#dff5e1;color-scheme:light;
+ --f:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --fc:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
  --page:#f3f5f1;--surf:#ffffff;--surf2:#f1f4f0;--ink:#15231b;--ink2:#4d5d53;--mut:#5a6a60;--hair:#dbe2d9;--axis:#c3cbc4;--track:#e3e9e3;
- --accent:#1d6a39;--accent-t:#1d6a39;--lime:#4fae16;--accent-soft:#e6f0e8;
+ --accent:#28a745;--accent-t:#1b742f;--lime:#28a745;--accent-soft:#e1f3e5;
  --brand:var(--accent);--brand2:var(--accent-t);--on-brand:#fff;
  --c1:#0f8f86;--ok:#2c9a55;--warn:#b07a00;--bad:#c2322b;--s1:#1f6fb5;
  --band-g:linear-gradient(100deg,#f8faf6 0%,#f3f7f1 42%,#d9ecd9 62%,#5fae6a 84%,#1d6a39 100%);
@@ -109,11 +109,11 @@ nav.lv a.on .k{background:var(--accent);color:#fff}
 .ftog[aria-expanded=true] b{background:#fff;color:var(--accent)}
 .ftog b{background:var(--accent);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center}
 .ftog b:empty{display:none}
-.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;padding:10px 0 12px}
-.f{display:flex;flex-direction:column;gap:3px;min-width:8rem;flex:1 1 8rem}
+.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start;padding:10px 0 12px}
+.f{display:flex;flex-direction:column;gap:3px;min-width:12rem;flex:1 1 12rem}
 .f.fq{flex:2 1 15rem}
-.f label,.f .fl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-select,input[type=search],input[type=text],input[type=date],input[type=number],.search,.num{font-size:13.5px;height:36px;padding:0 9px;border:1px solid var(--hair);border-radius:8px;background:var(--surf);color:var(--ink);width:100%;min-width:0}
+.f label,.f .fl{font-size:13px;font-weight:400;color:var(--ink)}
+select,input[type=search],input[type=text],input[type=date],input[type=number],.search,.num{font-size:13.5px;height:36px;padding:0 9px;border:1px solid var(--ms-borda,var(--hair));border-radius:4px;background:var(--surf);color:var(--ink);width:100%;min-width:0}
 select{text-overflow:ellipsis}
 option{color:var(--ink);background:var(--surf)}
 select.on,.search.on,.num.on,input[type=text].on,input[type=search].on,input[type=date].on,input[type=number].on{border-color:var(--accent-t);box-shadow:inset 0 0 0 1px var(--accent-t);background:var(--accent-soft)}
@@ -171,7 +171,7 @@ footer.foot{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-betwe
 button.kc{cursor:pointer}
 button.kc:hover{background:var(--surf2)}
 button.kc[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent-t)}
-.kc .big{font:700 clamp(36px,4vw,50px)/1 var(--fc);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kc .big{font:700 clamp(28px,3vw,42px)/1 var(--fc);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
 .kc .big small{font:600 .38em var(--f);opacity:.8;margin-left:5px}.kc .big small.pre{margin:0 6px 0 0}
 .kc .lbl{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:2px 0 4px;display:flex;align-items:center;gap:6px}
 .kc .lbl i{width:8px;height:8px;border-radius:50%;background:var(--kc,var(--mut));flex:none}
@@ -238,7 +238,7 @@ button.bi:hover{background:var(--surf2)}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
 .two>*{min-width:0}
 .kstrip.k5{grid-template-columns:1.35fr repeat(4,minmax(0,1fr))}
-.kstrip.k5 .kc:not(.lead) .big{font-size:clamp(30px,3.4vw,50px)}
+.kstrip.k5 .kc:not(.lead) .big{font-size:clamp(24px,2.6vw,38px)}
 .kc.bad .big{color:var(--bad)}.kc.warn .big{color:var(--warn)}
 
 /* ---------- Responsivo ---------- */
@@ -280,6 +280,113 @@ td.wrap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
 </style>
 
 <style>tr.cl{cursor:pointer}tr.cl:hover td{background:rgba(127,127,127,.12)}tr.cl.on td{font-weight:700;background:rgba(127,127,127,.18)}</style>
+<!--FILTRO_MULTI-->
+<style>
+/* Filtro de seleção múltipla no padrão do Projeta SC (Consultar Projetos › Avançada).
+   Arquivo comum a todos os painéis: Paineis/_comum/assets/filtro_multi.css */
+.ms{position:relative;width:100%}
+.ms-box{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:36px;padding:3px 58px 3px 6px;border:1px solid var(--ms-borda,#90c481);border-radius:4px;background:var(--surf,#fff);cursor:text;position:relative}
+.ms.aberto .ms-box,.ms-box:focus-within{border-color:var(--ms-verde,#28a745);box-shadow:0 0 0 1px var(--ms-verde,#28a745)}
+.ms-et{display:inline-flex;align-items:center;gap:2px;max-width:100%;background:var(--ms-et,#d2edd5);color:var(--ink,#212529);border-radius:3px;padding:1px 2px 1px 7px;font-size:12.5px;line-height:20px}
+.ms-et span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22ch}
+.ms-et button{border:0;background:none;padding:0 4px;font-size:15px;line-height:18px;color:var(--ink2,#3d4650);cursor:pointer;border-radius:2px}
+.ms-et button:hover{background:rgba(0,0,0,.1);color:#a3281b}
+.ms-in{flex:1 1 60px;min-width:60px;border:0!important;outline:0;box-shadow:none!important;background:transparent!important;height:26px!important;padding:0 4px!important;font:inherit;font-size:13.5px;color:var(--ink,#212529)}
+.ms-in::placeholder{color:var(--mut,#6c757d)}
+.ms-lp,.ms-cv{position:absolute;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut,#6c757d);cursor:pointer;padding:0;width:24px;height:24px;display:grid;place-items:center;font-size:16px;line-height:1}
+.ms-lp{right:30px}.ms-cv{right:4px;border-left:1px solid var(--hair,#dee2e6);border-radius:0;width:26px}
+.ms-lp:hover,.ms-cv:hover{color:var(--ink,#212529)}
+.ms-cv svg{width:14px;height:14px}
+.ms-lista{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 2px);max-height:280px;overflow:auto;margin:0;padding:4px 0;list-style:none;background:var(--surf,#fff);border:1px solid var(--hair,#dee2e6);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.ms-lista li{padding:7px 12px;font-size:13.5px;cursor:pointer;color:var(--ink,#212529)}
+.ms-lista li.at{background:var(--ms-claro,#dff5e1)}
+.ms-lista li.vz{color:var(--mut,#6c757d);cursor:default;background:none}
+.ms-lista mark{background:none;color:inherit;font-weight:700}
+.ms.unico.on .ms-in{flex:1 1 8px;min-width:8px}
+.ms.unico .ms-et{max-width:calc(100% - 14px)}
+.ms.unico .ms-et span{max-width:none}
+.ms [hidden],.ms-lista[hidden]{display:none!important}
+.ms .ms-in:focus{outline:none!important;box-shadow:none!important;border:0!important}
+</style>
+<script>
+/* Filtro de seleção múltipla no padrão do Projeta SC.
+   Arquivo comum a todos os painéis: Paineis/_comum/assets/filtro_multi.js
+   Uso:  const f = FiltroMulti(selectEl, {placeholder:'Selecione o Órgão', aoMudar: valores => {...}})
+         {unico:true} = um valor so por vez (mesmo visual, com busca)
+         {compat:true} = um valor so, e o <select> segue simples disparando 'change' (para paineis ainda nao ajustados)
+         f.valores()  -> ['3','7']   (os value das <option> marcadas)
+         f.definir(['3'])  f.limpar()  f.tirar('3')  f.recarregar() (depois de trocar as <option>)
+   O <select> original fica escondido e guarda os valores (multiple), então formulários e leituras antigas continuam valendo. */
+(function(){
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const todos=[];
+function FiltroMulti(sel,op){
+ if(sel.__fm){sel.__fm.trocarOpcoes(op);sel.__fm.recarregar();return sel.__fm} /* chamado de novo (ex.: dados recarregados): reaproveita */
+ op=op||{};
+ if(op.compat)op.unico=true; /* compat: o <select> continua simples e recebe o evento change de sempre (painel sem ajuste na logica) */
+ else{sel.multiple=true;
+ [...sel.options].forEach(o=>{if(!o.defaultSelected)o.selected=false})} /* um select simples marca a 1a opcao sozinho: aqui comeca sem nada */sel.hidden=true;sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
+ const rot=sel.id&&document.querySelector(`label[for="${sel.id}"]`);
+ const w=document.createElement('div');w.className='ms'+(op.unico?' unico':'');
+ w.innerHTML=`<div class="ms-box"><input class="ms-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"></div><button type="button" class="ms-lp" aria-label="Limpar este filtro" hidden>×</button><button type="button" class="ms-cv" aria-label="Abrir lista" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><ul class="ms-lista" role="listbox" aria-multiselectable="true" hidden></ul>`;
+ sel.after(w);
+ const box=w.querySelector('.ms-box'),inp=w.querySelector('.ms-in'),lp=w.querySelector('.ms-lp'),cv=w.querySelector('.ms-cv'),ul=w.querySelector('.ms-lista');
+ const lid=(sel.id||'ms'+todos.length)+'-lista';ul.id=lid;inp.setAttribute('aria-controls',lid);
+ if(rot){rot.htmlFor='';rot.addEventListener('click',()=>inp.focus());inp.setAttribute('aria-label',rot.textContent.trim())}
+ const ph=op.placeholder||'Selecione';
+ let OPS=[],at=0,vis=[];
+ const ler=()=>{OPS=[...sel.options].filter(o=>o.value!=='').map(o=>({v:o.value,t:o.textContent,n:norm(o.textContent)}))};
+ const valores=()=>[...sel.options].filter(o=>o.selected&&o.value!=='').map(o=>o.value);
+ const avisa=()=>{sel.dispatchEvent(new Event(op.compat?'change':'ms-mudou',{bubbles:!!op.compat}));if(op.aoMudar)op.aoMudar(valores())};
+ function etiquetas(){
+  ler(); /* as <option> podem ter mudado desde a ultima vez (painel que preenche depois) */
+  box.querySelectorAll('.ms-et').forEach(e=>e.remove());
+  const vs=valores();
+  vs.forEach(v=>{const o=OPS.find(x=>x.v===v);if(!o)return;const s=document.createElement('span');s.className='ms-et';
+   s.innerHTML=`<span title="${esc(o.t)}">${esc(o.t)}</span><button type="button" aria-label="Tirar ${esc(o.t)}" data-v="${esc(v)}">×</button>`;box.insertBefore(s,inp)});
+  inp.placeholder=vs.length?'':ph;lp.hidden=!vs.length;w.classList.toggle('on',vs.length>0)}
+ function lista(){
+  const q=norm(inp.value.trim()),vs=new Set(valores());
+  vis=OPS.filter(o=>!vs.has(o.v)&&(!q||o.n.includes(q))).slice(0,300);
+  if(at>=vis.length)at=Math.max(0,vis.length-1);
+  ul.innerHTML=vis.length?vis.map((o,i)=>{let t=esc(o.t);if(q){const k=o.n.indexOf(q);if(k>=0)t=esc(o.t.slice(0,k))+'<mark>'+esc(o.t.slice(k,k+q.length))+'</mark>'+esc(o.t.slice(k+q.length))}
+   return `<li role="option" id="${lid}-${i}" data-i="${i}" class="${i===at?'at':''}" aria-selected="false">${t}</li>`}).join(''):`<li class="vz">${OPS.length&&vs.size===OPS.length?'Todos já selecionados':'Nada encontrado'}</li>`;
+  inp.setAttribute('aria-activedescendant',vis.length?`${lid}-${at}`:'')}
+ const abre=()=>{if(!ul.hidden)return;ler();todos.forEach(t=>t!==api&&t.fecha());ul.hidden=false;w.classList.add('aberto');inp.setAttribute('aria-expanded','true');at=0;lista()};
+ const fecha=()=>{ul.hidden=true;w.classList.remove('aberto');inp.setAttribute('aria-expanded','false');inp.value=''};
+ function marca(v,on){if(op.compat){valorNativo(on?v:'');etiquetas();avisa();return}
+  if(on&&op.unico)[...sel.options].forEach(x=>x.selected=false);const o=[...sel.options].find(x=>x.value===v);if(o)o.selected=on;etiquetas();avisa()}
+ const VD=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+ const valorNativo=v=>VD.set.call(sel,v);
+ if(op.compat)Object.defineProperty(sel,'value',{configurable:true,get(){return VD.get.call(sel)},set(v){VD.set.call(sel,v);etiquetas()}}); /* o painel muda o valor por codigo (limpar, clique no grafico): a caixa acompanha */
+ function escolhe(i){const o=vis[i];if(!o)return;inp.value='';marca(o.v,true);if(op.unico){fecha();return}lista();inp.focus()}
+ box.addEventListener('mousedown',e=>{if(e.target.closest('.ms-et button'))return;e.preventDefault();inp.focus();ul.hidden?abre():null});
+ cv.addEventListener('mousedown',e=>{e.preventDefault();if(ul.hidden){inp.focus();abre()}else fecha()});
+ box.addEventListener('click',e=>{const b=e.target.closest('.ms-et button');if(b){marca(b.dataset.v,false);if(!ul.hidden)lista()}});
+ lp.addEventListener('click',()=>{if(op.compat)valorNativo('');else[...sel.options].forEach(o=>o.selected=false);etiquetas();avisa();if(!ul.hidden)lista()});
+ ul.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li[data-i]');if(li)escolhe(+li.dataset.i)});
+ ul.addEventListener('mousemove',e=>{const li=e.target.closest('li[data-i]');if(li&&+li.dataset.i!==at){at=+li.dataset.i;ul.querySelectorAll('li').forEach((x,i)=>x.classList.toggle('at',i===at))}});
+ inp.addEventListener('focus',abre);
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(!w.contains(document.activeElement))fecha()},120));
+ inp.addEventListener('input',()=>{abre();at=0;lista()});
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();abre();at=Math.min(at+1,vis.length-1);lista();ul.querySelector('.at')?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='ArrowUp'){e.preventDefault();at=Math.max(at-1,0);lista();ul.querySelector('.at')?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){if(!ul.hidden&&vis.length){e.preventDefault();escolhe(at)}}
+  else if(e.key==='Escape'){if(!ul.hidden){e.stopPropagation();fecha()}}
+  else if(e.key==='Backspace'&&!inp.value){const vs=valores();if(vs.length){marca(vs[vs.length-1],false);if(!ul.hidden)lista()}}});
+ const api={el:sel,fecha,valores,trocarOpcoes(o){op=o||{}},
+  definir(vs){const s=new Set(vs.map(String));if(op.compat){valorNativo(vs.length?String(vs[0]):'');etiquetas();return}[...sel.options].forEach(o=>o.selected=s.has(o.value));etiquetas()},
+  limpar(){if(op.compat)valorNativo('');else[...sel.options].forEach(o=>o.selected=false);etiquetas()},
+  tirar(v){marca(String(v),false)},
+  recarregar(){ler();etiquetas();if(!ul.hidden)lista()}};
+ ler();etiquetas();todos.push(api);sel.__fm=api;return api}
+document.addEventListener('mousedown',e=>{todos.forEach(t=>{if(!t.el.nextElementSibling?.contains(e.target))t.fecha()})},true); /* captura: roda antes da lista ser redesenhada */
+window.FiltroMulti=FiltroMulti;
+})();
+</script>
+<!--/FILTRO_MULTI-->
 <body>
 <div class="band"><div class="band-in">
   <div class="logos">
@@ -335,7 +442,7 @@ const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const cpt=v=>{const a=Math.abs(v||0),s=v<0?'-':'';return a>=1e9?s+'R$ '+(a/1e9).toLocaleString('pt-BR',{maximumFractionDigits:2})+' bi':a>=1e6?s+'R$ '+(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':a>=1e3?s+'R$ '+(a/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':brl(v)};
 const pc=v=>(v==null||!isFinite(v))?'–':(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const FM={int:v=>nf.format(v||0),brl:brl,cpt:cpt,pct:pc,txt:v=>esc(v)};
-let J,D,R=[];const S={};let LIM=200;
+let J,D,R=[];const S={},FMS={};let LIM=200;
 const b64=t=>{const b=atob(t.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 async function lerDados(buf){
  let u=new Uint8Array(buf);
@@ -353,10 +460,10 @@ const tem=(v,x)=>Array.isArray(v)?v.includes(x):v===x;
 function prep(data){
  J=data;D=J.dic;
  R=J.linhas.map(l=>{const o={};J.campos.forEach((k,i)=>o[k]=l[i]);o.__tx=(PAINEL.busca||[]).map(k=>String(o[k]??'')).join(' ').toLowerCase();return o});
- PAINEL.filtros.forEach(f=>{S[f.k]='';fill('#f-'+f.k,D[f.k]||[])});S.__q=''}
+ PAINEL.filtros.forEach(f=>{S[f.k]=[];fill('#f-'+f.k,D[f.k]||[])});S.__q=''}
 function filtra(ig){
  const q=S.__q.trim().toLowerCase();
- return R.filter(r=>PAINEL.filtros.every(f=>f.k===ig||S[f.k]===''||tem(r[f.k],+S[f.k]))&&(!q||r.__tx.includes(q)))}
+ return R.filter(r=>PAINEL.filtros.every(f=>f.k===ig||!S[f.k].length||S[f.k].some(v=>tem(r[f.k],+v)))&&(!q||r.__tx.includes(q)))}
 function onde(rs,w){if(!w)return rs;return rs.filter(r=>Object.keys(w).every(k=>tem(r[k],D[k].indexOf(w[k]))))}
 function med(rs,m){
  rs=onde(rs,m.onde);
@@ -378,11 +485,11 @@ function quadro(q,i){
  if(q.ord==='dic')it.sort((a,b)=>a[0]-b[0]);else it.sort((a,b)=>b[1][0]-a[1][0]);
  if(q.cols.length===1){
   const mx=Math.max(1,...it.map(x=>Math.abs(x[1][0])));
-  el.className='bl rolar'+(S[q.k]!==''?' sel':'');
-  el.innerHTML=it.map(([k,v])=>`<button type="button" class="bi" data-q="${q.k}" data-k="${k}" aria-pressed="${S[q.k]!==''&&+S[q.k]===k}"><span>${esc(D[q.k][k]||'(em branco)')}</span><span class="t"><i style="width:${Math.max(1.5,Math.abs(v[0])/mx*100)}%"></i></span><em>${FM[q.cols[0].fmt||'int'](v[0])}</em></button>`).join('')||'<small>Nada com os filtros atuais.</small>'}
+  el.className='bl rolar'+(S[q.k].length?' sel':'');
+  el.innerHTML=it.map(([k,v])=>`<button type="button" class="bi" data-q="${q.k}" data-k="${k}" aria-pressed="${S[q.k].includes(String(k))}"><span>${esc(D[q.k][k]||'(em branco)')}</span><span class="t"><i style="width:${Math.max(1.5,Math.abs(v[0])/mx*100)}%"></i></span><em>${FM[q.cols[0].fmt||'int'](v[0])}</em></button>`).join('')||'<small>Nada com os filtros atuais.</small>'}
  else{
   el.className='tw';el.style.maxHeight='420px';
-  el.innerHTML=`<table><thead><tr><th>${esc(q.rot)}</th>${q.cols.map(c=>`<th style="text-align:right">${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${it.map(([k,v])=>`<tr class="cl${S[q.k]!==''&&+S[q.k]===k?' on':''}" data-q="${q.k}" data-k="${k}"><td>${esc(D[q.k][k]||'(em branco)')}</td>${v.map((x,j)=>`<td style="text-align:right">${FM[q.cols[j].fmt||'int'](x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}}
+  el.innerHTML=`<table><thead><tr><th>${esc(q.rot)}</th>${q.cols.map(c=>`<th style="text-align:right">${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${it.map(([k,v])=>`<tr class="cl${S[q.k].includes(String(k))?' on':''}" data-q="${q.k}" data-k="${k}"><td>${esc(D[q.k][k]||'(em branco)')}</td>${v.map((x,j)=>`<td style="text-align:right">${FM[q.cols[j].fmt||'int'](x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}}
 function celula(c,v,r){
  if(c.t==='dic'){const x=r[c.f];return esc(Array.isArray(x)?x.map(i=>D[c.f][i]).join(' · '):D[c.f][x]||'')}
  if(c.t==='link')return v?`<a href="${esc(v)}" target="_blank" rel="noopener">Projeta</a>`:'';
@@ -404,16 +511,16 @@ function tabela(rs){
  const mb=$('#mais');if(mb)mb.onclick=()=>{LIM+=300;draw()}}
 function draw(){
  const base=filtra();kpis(base);PAINEL.quadros.forEach(quadro);tabela(base);
- const t=[];PAINEL.filtros.forEach(f=>{if(S[f.k]!=='')t.push([f.rot+': '+(D[f.k][S[f.k]]||'(em branco)'),()=>{S[f.k]='';$('#f-'+f.k).value=''}])});
+ const t=[];PAINEL.filtros.forEach(f=>{for(const v of S[f.k])t.push([f.rot+': '+(D[f.k][v]||'(em branco)'),()=>{S[f.k]=S[f.k].filter(x=>x!==v);FMS[f.k].definir(S[f.k])}])});
  if(S.__q)t.push(['Busca: '+S.__q,()=>{S.__q='';$('#f-q').value=''}]);
  $('#fcount').textContent=t.length?'('+t.length+')':'';
  const box=$('#ativos');box.innerHTML='';
  t.forEach(([txt,fn])=>{const e=document.createElement('span');e.className='tag';e.innerHTML=`<span>${esc(txt)}</span><button type="button" aria-label="Remover filtro">×</button>`;e.querySelector('button').onclick=()=>{fn();LIM=200;draw()};box.appendChild(e)})}
 function ligar(){
- document.querySelectorAll('#fbox select').forEach(el=>el.addEventListener('change',e=>{S[e.target.dataset.k]=e.target.value;LIM=200;draw()}));
+ PAINEL.filtros.forEach(f=>{FMS[f.k]=FiltroMulti($('#f-'+f.k),{placeholder:'Selecione',aoMudar:vs=>{S[f.k]=vs;LIM=200;draw()}})});
  $('#f-q').addEventListener('input',e=>{S.__q=e.target.value;LIM=200;draw()});
- $('#limpa').onclick=()=>{Object.keys(S).forEach(k=>S[k]='');document.querySelectorAll('#fbox select').forEach(s=>s.value='');$('#f-q').value='';LIM=200;draw()};
- $('#s2').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;S[k]=String(S[k])===b.dataset.k?'':b.dataset.k;$('#f-'+k).value=S[k];LIM=200;draw()})}
+ $('#limpa').onclick=()=>{PAINEL.filtros.forEach(f=>{S[f.k]=[];FMS[f.k].limpar()});S.__q='';$('#f-q').value='';LIM=200;draw()};
+ $('#s2').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q,v=b.dataset.k;S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];FMS[k].definir(S[k]);LIM=200;draw()})}
 $('#titulo').textContent=PAINEL.titulo;$('#subtitulo').textContent=PAINEL.subtitulo;
 const root=document.documentElement,tb=$('#tema');
 function setTema(t){root.dataset.theme=t;tb.textContent=t==='dark'?'Tema claro':'Tema escuro'}
